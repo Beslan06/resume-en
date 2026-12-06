@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beslan Mutsolgov | IT Security &amp; System Administration</title>
+  <style>
+    :root {
+      --bg: #070b10;
+      --panel: #0d141d;
+      --panel-2: #111a26;
+      --border: #1d2d3d;
+      --text: #dce7f3;
+      --muted: #8899ad;
+      --accent: #00e5ff;
+      --accent-2: #39ff88;
+      --warn: #ffb84d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(57, 255, 136, 0.06), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    header {
+      background: linear-gradient(145deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-badge {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .role-badge.green {
+      background: rgba(57, 255, 136, 0.1);
+      border-color: rgba(57, 255, 136, 0.35);
+      color: var(--accent-2);
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .contacts a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+    }
+
+    .contacts a:hover {
+      color: var(--accent);
+    }
+
+    .objective {
+      background: rgba(7, 11, 16, 0.75);
+      border-left: 3px solid var(--accent-2);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: #c8d6e5;
+    }
+
+    .objective .prompt {
+      color: var(--accent-2);
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job {
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(136, 153, 173, 0.22);
+    }
+
+    .job:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .job-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #ffffff;
+    }
+
+    .job-period {
+      font-size: 0.85rem;
+      color: var(--accent-2);
+    }
+
+    .job-org {
+      color: var(--accent);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: #c5d3e2;
+      font-size: 0.93rem;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .card h3 {
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(136, 153, 173, 0.25);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    .edu-item {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(136, 153, 173, 0.2);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 0.94rem;
+    }
+
+    .edu-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    .note {
+      color: var(--warn);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-bar mono">
+        <span>&gt;_ active_profile.sh --region=EU/Spain --relocation=open</span>
+        <span>STATUS: READY_FOR_OPPORTUNITIES</span>
+      </div>
+
+      <h1>Beslan Mutsolgov</h1>
+
+      <div class="roles">
+        <span class="role-badge">IT &amp; System Administrator</span>
+        <span class="role-badge">Information Security Specialist</span>
+        <span class="role-badge green">AI &amp; Automation Enthusiast</span>
+      </div>
+
+      <div class="contacts">
+        <span>📍 Magas, Republic of Ingushetia</span>
+        <span>📞 <a href="tel:+79286979771">+7 928 697-97-71</a></span>
+        <span>✉️ <a href="mailto:bor.mm2011@yandex.ru">bor.mm2011@yandex.ru</a></span>
+      </div>
+
+      <div class="objective">
+        <span class="prompt mono">$ ./mission --objective</span>
+        “Analytical and creative growth. I value challenging tasks above mere stability, focus on measurable results and performance-linked compensation, and actively apply digital technologies and AI to IT infrastructure and business workflows.”
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title mono">## [ WORK_EXPERIENCE ]</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ System Administrator &amp; IT Support</div>
+          <div class="job-period mono">Current</div>
+        </div>
+        <div class="job-org">Non-Commercial Microcredit Company «Entrepreneurship Support Fund of the Republic of Ingushetia»</div>
+        <ul>
+          <li>Supporting workstations, servers, printers, peripherals, and ERP/1C accounting environments for lending and financial staff.</li>
+          <li>Maintaining system availability, software updates, user access, and everyday technical reliability across office operations.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ Software Engineer / System Administrator</div>
+          <div class="job-period mono">2023 – Present</div>
+        </div>
+        <div class="job-org">State Budgetary Institution «Centralized Accounting Center»</div>
+        <ul>
+          <li>Administering IT infrastructure, system integration, workstation/server support, network cabling, and IP/CCTV camera setup and connection.</li>
+          <li>Supporting 1C:Enterprise / ERP accounting workflows and personal data protection compliance.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ System Administrator</div>
+          <div class="job-period mono">2024 – 2025 (1 yr)</div>
+        </div>
+        <div class="job-org">Perinatal Center of the Republic of Ingushetia</div>
+        <ul>
+          <li>Maintained workstation, network, and peripheral reliability in a high-uptime healthcare environment.</li>
+          <li>Supported local users, hardware/software diagnostics, and data security practices.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ Chief Information Security Specialist</div>
+          <div class="job-period mono">2019 – 01.2023</div>
+        </div>
+        <div class="job-org">Ministry of Finance of the Republic of Ingushetia</div>
+        <ul>
+          <li>Conducted monthly network security audits across 100+ nodes, identifying and remediating ~15 critical vulnerabilities per month and reducing security incidents by 76%.</li>
+          <li>Automated 30 workflows in 1C/ERP, cutting reporting preparation time by 20%.</li>
+          <li>Configured, updated, and monitored Kaspersky Security Center; managed digital signatures (PKI/e-signatures), encrypted channels, and regulatory documentation.</li>
+          <li>Provided technical support for official web portals and institutional systems.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ Computer Science Lecturer</div>
+          <div class="job-period mono">2018 – 2019</div>
+        </div>
+        <div class="job-org">Medical &amp; Technological College</div>
+        <ul>
+          <li>Taught IT subjects, administered the college website, provided technical support for events, and trained faculty in computer literacy.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ Programmer / IT Specialist</div>
+          <div class="job-period mono">2015 – 2017</div>
+        </div>
+        <div class="job-org">LLC «Ripsy»</div>
+        <ul>
+          <li>Provided technical support, website administration, vulnerability remediation, and PC/peripheral repair.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">&gt;_ Accountant</div>
+          <div class="job-period mono">2013 – 2015</div>
+        </div>
+        <div class="job-org">LLC «SAHAMOST»</div>
+        <ul>
+          <li>Handled settlements control, accounting (sales, fixed assets, accountable funds), reporting preparation, and tax audit support — giving strong domain insight into financial and accounting users.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title mono">### // TECH_STACK &amp; COMPETENCIES</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Infrastructure, Networking &amp; Security</h3>
+          <div class="tags">
+            <span class="tag">Windows Server</span>
+            <span class="tag">Active Directory</span>
+            <span class="tag">LAN / Cabling / CCTV</span>
+            <span class="tag">Kaspersky Security Center</span>
+            <span class="tag">Vulnerability Audits</span>
+            <span class="tag">PKI / Digital Signatures</span>
+            <span class="tag">VPN / Encrypted Comms</span>
+            <span class="tag">Personal Data Protection</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>ERP / 1C &amp; Business Systems</h3>
+          <div class="tags">
+            <span class="tag">1C:Enterprise / 1C:Accounting</span>
+            <span class="tag">Process Automation</span>
+            <span class="tag">Financial &amp; Accounting Domain</span>
+            <span class="tag">HelpDesk &amp; Hardware Support</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Programming, Web &amp; AI</h3>
+          <div class="tags">
+            <span class="tag">Python / AI &amp; ML</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML5 / CSS3 / JS / Bootstrap</span>
+            <span class="tag">PHP / MySQL / CMS</span>
+            <span class="tag">C++ / Arduino</span>
+            <span class="tag">Dart / Flutter / FlutterFlow</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Languages &amp; Mindset</h3>
+          <div class="tags">
+            <span class="tag">Russian (Native)</span>
+            <span class="tag">Ingush (Native)</span>
+            <span class="tag">English (Pre-intermediate / Tech Docs)</span>
+            <span class="tag">AI-Driven Problem Solving</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title mono">### // EDUCATION &amp; TRAINING</h2>
+      <div class="edu-item">
+        <div class="edu-degree">Artificial Intelligence Program</div>
+        <div class="edu-meta">2022–2024 | GeekBrains</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor in Programmer / Software Engineering</div>
+        <div class="edu-meta">2018–2021 | Synergy University (MGU Synergy)</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Digital Transformation</div>
+        <div class="edu-meta">2021 | RANEPA</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Management</div>
+        <div class="edu-meta">2012–2016 | Far Eastern State Agrarian University</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Economics &amp; Accounting</div>
+        <div class="edu-meta">2012 | Arctic State Agrotechnological University</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">UNICOM Programmer Course</div>
+        <div class="edu-meta">03.2016 – 06.2016</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Ongoing Self-Study: AI &amp; ML, Computer Vision</div>
+        <div class="edu-meta">Continuous</div>
+      </div>
+    </section>
+
+    <footer class="mono">
+      Beslan Mutsolgov // root@cyber_resume:~$ --eu-spain-ready --ai-driven
+    </footer>
+  </div>
+</body>
+</html>
